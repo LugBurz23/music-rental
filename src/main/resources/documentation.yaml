@@ -3,6 +3,9 @@ info:
   title: Music Rental API
   version: 1.0.0
   description: API для проката музыкальных инструментов
+servers:
+  - url: http://localhost:8080
+    description: Локальный сервер (Docker)
 paths:
   /:
     get:
