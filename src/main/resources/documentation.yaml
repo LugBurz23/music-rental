@@ -1,23 +1,194 @@
-openapi: "3.0.3"
+openapi: 3.0.3
 info:
-  title: "Application API"
-  description: "Application API"
-  version: "1.0.0"
-servers:
-  - url: "http://0.0.0.0:8080"
+  title: Music Rental API
+  version: 1.0.0
+  description: API для проката музыкальных инструментов
 paths:
   /:
     get:
-      description: "Hello World!"
+      summary: Health check
       responses:
-        "200":
-          description: "OK"
+        '200':
+          description: OK
           content:
             text/plain:
               schema:
-                type: "string"
-              examples:
-                Example#1:
-                  value: "Hello World!"
+                type: string
+                example: "Music Rental API is running"
+  /instruments:
+    get:
+      summary: Get all instruments
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: available
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Список инструментов
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Instrument'
+    post:
+      summary: Add a new instrument
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInstrumentRequest'
+      responses:
+        '201':
+          description: Создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Instrument'
+        '400':
+          description: Неверные данные
+  /instruments/{id}:
+    get:
+      summary: Get instrument by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Инструмент
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Instrument'
+        '404':
+          description: Не найден
+    delete:
+      summary: Delete instrument
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Удалён
+        '404':
+          description: Не найден
+  /rentals:
+    get:
+      summary: Get all rentals
+      responses:
+        '200':
+          description: Список аренд
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rental'
+    post:
+      summary: Create a rental
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRentalRequest'
+      responses:
+        '201':
+          description: Аренда создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+        '400':
+          description: Неверные данные
+        '404':
+          description: Инструмент не найден
+        '409':
+          description: Инструмент уже занят
+  /rentals/{id}/return:
+    post:
+      summary: Return a rented instrument
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Аренда закрыта
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+        '400':
+          description: Аренда уже закрыта
+        '404':
+          description: Аренда не найдена
 components:
-  schemas: {}
+  schemas:
+    Instrument:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        pricePerDay:
+          type: number
+        available:
+          type: boolean
+    CreateInstrumentRequest:
+      type: object
+      required: [name, category, pricePerDay]
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        pricePerDay:
+          type: number
+    Rental:
+      type: object
+      properties:
+        id:
+          type: integer
+        instrumentId:
+          type: integer
+        customerName:
+          type: string
+        days:
+          type: integer
+        totalPrice:
+          type: number
+        active:
+          type: boolean
+    CreateRentalRequest:
+      type: object
+      required: [instrumentId, customerName, days]
+      properties:
+        instrumentId:
+          type: integer
+        customerName:
+          type: string
+        days:
+          type: integer
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
