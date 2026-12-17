@@ -6,3 +6,5 @@ out/
 .idea/
 .DS_Store
 docs/.swagger-codegen/
+client/node_modules/
+client/dist/

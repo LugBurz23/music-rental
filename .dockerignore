@@ -1,0 +1,10 @@
+.git
+.github
+.gradle
+.kotlin
+build
+out
+docs
+public
+client
+README.md

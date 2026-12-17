@@ -1,11 +1,12 @@
-# Music Rental Server
+# Music Rental Service (Server + Client)
 
-API для проката музыкальных инструментов (Kotlin + Ktor).
+Учебный проект: сервер проката музыкальных инструментов (Kotlin + Ktor) и веб-интерфейс (Node.js + Vite).
 
-## Документация (Swagger UI)
-https://lugburz23.github.io/music-rental-server/
+## Сайт проекта (GitHub Pages)
+- Приложение (клиент): https://lugburz23.github.io/music-rental-server/
+- Документация API (Swagger UI): https://lugburz23.github.io/music-rental-server/swagger/
 
-## Docker-образ
+## Docker-образ сервера
 ```bash
 docker pull ghcr.io/lugburz23/music-rental-server:latest
 docker run -p 8080:8080 ghcr.io/lugburz23/music-rental-server:latest
