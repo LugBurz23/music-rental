@@ -8,3 +8,4 @@ out/
 docs/.swagger-codegen/
 client/node_modules/
 client/dist/
+server/docs/

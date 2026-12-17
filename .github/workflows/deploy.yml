@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p client/dist/swagger
           cp public/index.html client/dist/swagger/index.html
-          cp src/main/resources/documentation.yaml client/dist/swagger/openapi.yaml
+          cp server/src/main/resources/documentation.yaml client/dist/swagger/openapi.yaml
           touch client/dist/.nojekyll
       - uses: actions/configure-pages@v5
         with:

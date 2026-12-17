@@ -7,4 +7,7 @@ out
 docs
 public
 client
+server/build
+server/.gradle
+server/.kotlin
 README.md
