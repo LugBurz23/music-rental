@@ -25,6 +25,7 @@ dependencies {
     implementation(ktorLibs.server.swagger)
     implementation(ktorLibs.serialization.kotlinx.json)
     implementation(libs.logback.classic)
+    implementation(ktorLibs.server.cors)
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)
