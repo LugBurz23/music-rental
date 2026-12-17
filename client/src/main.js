@@ -54,7 +54,7 @@ async function loadAll() {
     instBox.innerHTML = instruments.map((i) => `
       <div class="card">
         <b>${i.name}</b> (${i.category}) — ${i.pricePerDay} ₽/день
-        ${i.available ? `<button data-rent="${i.id}">Арендовать</button>` : '<em>Занят</em>'}
+        ${i.available !== false ? `<button data-rent="${i.id}">Арендовать</button>` : '<em>Занят</em>'}
       </div>
     `).join('') || '<p>Нет инструментов</p>';
 
